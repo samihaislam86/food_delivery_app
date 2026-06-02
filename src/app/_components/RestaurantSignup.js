@@ -118,13 +118,13 @@ const RestaurantSignUp = () => {
             className="input-field"
             type="text"
             placeholder="Enter Restaurant Number"
-            {...register("number", {
+            {...register("contact", {
               required: "Number is required",
               pattern: { message: "Number is required" },
             })}
           />
-          {errors.number && (
-            <p style={{ color: "red" }}>{errors.number.message}</p>
+          {errors.contact && (
+            <p style={{ color: "red" }}>{errors.contact.message}</p>
           )}
         </div>
         <div className="input-wrapper">

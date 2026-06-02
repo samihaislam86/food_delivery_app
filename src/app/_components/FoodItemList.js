@@ -45,7 +45,7 @@ const FoodItemList = () => {
 
   return (
     <div className="food-table">
-      <h1 style={{ textAlign: "center" }}>Food item list</h1>
+      <h1 style={{ textAlign: "center" }}>Food item list -</h1>
       <table className="table">
         <thead>
           <tr>
