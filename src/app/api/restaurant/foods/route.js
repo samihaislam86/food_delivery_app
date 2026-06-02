@@ -1,17 +1,21 @@
-import { connectionStr } from "@/app/lib/db";
-import { foodSchema } from "@/app/lib/foodsModel";
-import mongoose from "mongoose";
-import { NextResponse } from "next/server";
 
-export async function POST(request){
+import { foodSchema } from "@/app/lib/foodsModel";
+import { NextResponse } from "next/server";
+import connectDB from "@/app/lib/db";
+
+
+export async function POST(request) {
     try {
         const payload = await request.json();
-        await mongoose.connect(connectionStr);
+        await connectDB();                      
         const food = new foodSchema(payload);
         const result = await food.save();
-        return NextResponse.json({result, success:true});
-    } catch(err) {
-        console.error("Error:", err.message)
-        return NextResponse.json({error: err.message});
+        return NextResponse.json({ result, success: true });
+    } catch (err) {
+        console.error("Error:", err.message);
+        return NextResponse.json(
+            { error: err.message, success: false },
+            { status: 500 }             
+        );
     }
 }

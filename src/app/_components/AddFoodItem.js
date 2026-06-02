@@ -1,7 +1,7 @@
 "use client";
 import { useForm } from "react-hook-form";
 
-const AddFoodItem = () => {
+const AddFoodItem = (props) => {
   const {
     register,
     handleSubmit,
@@ -22,6 +22,7 @@ const AddFoodItem = () => {
     response=await response.json();
     if (response.success){
         alert("Food item added successfully!!")
+        props.setAddItem(false);
 
     }
     };

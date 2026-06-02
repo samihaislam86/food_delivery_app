@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const FoodItemList = () => {
   const [foodItems, setFoodItems] = useState([]);
+  const router = useRouter();
 
   useEffect(() => {
     LoadFoodItems();
@@ -9,6 +11,7 @@ const FoodItemList = () => {
 
   const LoadFoodItems = async () => {
     const restaurantData=JSON.parse(localStorage.getItem("restaurantUser"));
+  
     const resto_id=restaurantData._id
 
     let response = await fetch(
@@ -23,12 +26,20 @@ const FoodItemList = () => {
     }
   };
 
-  const handleEditItem=()=>{
-    alert("Are you sure You want to edit this item??")
-  }
 
-  const handleDeleteItem=()=>{
+  const handleDeleteItem=async(id)=>{
     alert("Are you sure You want to delete this item??")
+    let response = await fetch(
+      `http://localhost:3000/api/restaurant/foods/${id}`,{
+        method:"DELETE"       
+        });
+    response=await response.json();
+    if (response.success){
+      LoadFoodItems();
+    }else{
+      alert("Food Item Not Deleted!!");
+
+    }
 
   }
 
@@ -53,10 +64,10 @@ const FoodItemList = () => {
               <td>{item.name}</td>
               <td>{item.price}</td>
               <td>{item.description}</td>
-              <td><img src={item.imgURL} alt={item.name} /></td>
+              <td><img src={item.imgURL} alt={item.name} width="100" height="100" /></td>
               <td>
-                <button className="edit-button" onClick={handleEditItem}>Edit</button>
-                <button className="delete-button" onClick={handleDeleteItem}>Delete</button>
+                <button className="edit-button" onClick={() => router.push(`/restaurant/dashboard/${item._id}`)}>Edit</button>
+                <button className="delete-button" onClick={() => handleDeleteItem(item._id)}>Delete</button>
               </td>
             </tr>
           ))}
@@ -67,3 +78,4 @@ const FoodItemList = () => {
 };
 
 export default FoodItemList;
+    
