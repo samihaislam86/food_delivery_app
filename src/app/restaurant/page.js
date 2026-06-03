@@ -3,7 +3,6 @@ import { useState } from "react";
 import RestaurantLogin from "../_components/RestaurantLogin";
 import RestaurantSignUp from "../_components/RestaurantSignup";
 import RestaurantHeader from "../_components/RestaurantHeader";
-import style from './style.css'
 import RestaurantFooter from "../_components/RestaurantFooter";
 const Restaurant = () => {
   const [login, setLogin] = useState(true);

@@ -3,11 +3,13 @@ import CustomerBody from "./_components/CustomerBody";
 import CustomerHeader from "./_components/CustomerHeader";
 import RestaurantFooter from "./_components/RestaurantFooter";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
   const [restaurants, setRestaurants] = useState([]);
   const [locations, setLocations] = useState([]);
   const [search, setSearch] = useState("");
+  const router = useRouter();
 
   useEffect(() => {
     loadRestaurants();
@@ -56,10 +58,10 @@ export default function Home() {
         <h1>RESTAURANTS</h1>
       </div>
       
-      <div className="restaurant-container">
+      <div  className="restaurant-container">
         {filteredRestaurants.map((item) => {
           return (
-            <div key={item._id} className="restaurant-card">
+            <div  onClick={()=>router.push(`/explore/${item.name}/?id=${item._id}`)} key={item._id} className="restaurant-card">
               <h1>{item.name}</h1>
               <p>{item.city}</p>
               <p>Address:{item.address}</p>
