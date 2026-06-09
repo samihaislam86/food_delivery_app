@@ -2,23 +2,16 @@
 import RestaurantDetails from "@/app/_components/RestaurantDetails";
 import { useEffect, use, useState } from "react";
 import CustomerHeader from "@/app/_components/CustomerHeader";
+import { useCart } from "../../lib/cartcontext"; 
 
 const Detailspage = (props) => {
   const searchParams = use(props.searchParams);
   const id = searchParams.id;
   const [restaurantDetails, setRestaurantDetails] = useState();
   const [foodItems, setFoodItems] = useState([]);
-  const [cartData, setCartData] = useState();
-  const [cardStorage, setCardStorage] = useState([])
-  const [cardIds, setCardIds] = useState([])
-  const [removeCartData, setRemoveCartData] = useState()
+  const { cartItems, addToCart, removeFromCart } = useCart();
 
-  useEffect(() => {
-    
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    setCardStorage(cart);
-    setCardIds(cart.map((item) => item._id));
-  }, []);
+  const cardIds= cartItems.map((item) => item._id);
 
   useEffect(() => {
     loadRestaurantDetails();
@@ -37,27 +30,11 @@ const Detailspage = (props) => {
     }
   };
 
-  const addtoCart = (item) => {
-    setCartData(item);
-    setCardIds([...cardIds, item._id]);
-    let localCardIds=cardIds
-    localCardIds.push(item._id)
-    setCardIds(localCardIds)
-    setRemoveCartData();
-  }
-
-  const removeFromCart=(id)=>{
-    setRemoveCartData(id);
-    
-    var localIds=cardIds.filter(item=>item!=id)
-    setCartData();
-    setCardIds(localIds)
-
-  }
+  
 
   return (
     <div>
-      <CustomerHeader cartData={cartData} removeCartData={removeCartData}/>
+      <CustomerHeader/>
       <div>
         <RestaurantDetails params={props.params} />
       </div>
@@ -80,7 +57,7 @@ const Detailspage = (props) => {
               </div>
               {
                 cardIds.includes(item._id) ? <button className="addtocart-button" onClick={()=>removeFromCart(item._id)}>Remove from Cart</button>
-                  : <button className="addtocart-button" onClick={() => addtoCart(item)}>Add To Cart</button>
+                  : <button className="addtocart-button" onClick={() => addToCart(item)}>Add To Cart</button>
               }
 
 

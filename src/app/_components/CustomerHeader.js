@@ -1,69 +1,13 @@
 'use client'
 
 import Link from "next/link";
-import { useEffect,useState } from "react";
+
+
+import { useCart } from "../lib/cartcontext";
 
 const CustomerHeader = (props) => {
-  // const cartStorage=JSON.parse(localStorage.getItem('cart')|'[]');
-
-  const [cartNumber, setCartNumber] = useState(0)
-  const [cartItem, setCartItem] = useState([])
-
-
-  useEffect(() => {
-    const cartStorage = JSON.parse(localStorage.getItem('cart') || '[]');
-    setCartNumber(cartStorage.length);
-    setCartItem(cartStorage);
-  }, []);
-
-
-
-  useEffect(() => {
-    if (props.cartData) {
-        if (cartNumber) {
-            
-            if (cartItem.length > 0 && cartItem[0].resto_id != props.cartData.resto_id) {
-                localStorage.removeItem('cart');
-                setCartNumber(1);
-                setCartItem([props.cartData]);
-                localStorage.setItem('cart', JSON.stringify([props.cartData]));
-            } else {
-                let localCartItem = [...cartItem]; 
-                localCartItem.push(JSON.parse(JSON.stringify(props.cartData)));
-                setCartItem(localCartItem);
-                setCartNumber(cartNumber + 1);
-                localStorage.setItem('cart', JSON.stringify(localCartItem));
-            }
-        } else {
-            setCartNumber(1);
-            setCartItem([props.cartData]);
-            localStorage.setItem('cart', JSON.stringify([props.cartData]));
-        }
-    }
-}, [props.cartData]);
-
-useEffect(()=>{
-  if(props.removeCartData){
-    let localCartItem=cartItem.filter((item)=>{
-      return item._id != props.removeCartData
-
-    })
-    setCartItem(localCartItem)
-    setCartNumber(cartNumber-1)
-    localStorage.setItem('cart',JSON.stringify(localCartItem))
-    if (localCartItem.length==0){
-      localStorage.removeItem('cart')
-
-    }
-  }
-
-},[props.removeCartData])
-
-
-
-
-
-
+  const {cartCount} =useCart()
+  
   return (
     <div className="header-wrapper">
 
@@ -79,11 +23,19 @@ useEffect(()=>{
           <Link href="/restaurant">Login/Signup</Link>
         </li>
         <li className="header-li">
-          <Link href="/cart">Cart({cartNumber?cartNumber:0})</Link>
+          <Link href="/cart">Cart({cartCount})</Link>
         </li>
         <li className="header-li">
           <Link href="/restaurant">Add Restaurant</Link>
         </li>
+        {/* {
+          <Link href="/">About</Link>
+          : <link href="/"></link>
+        }  */}
+
+
+
+
         <li className="header-li">
           <Link href="/">About</Link>
         </li>

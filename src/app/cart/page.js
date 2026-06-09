@@ -1,31 +1,19 @@
 "use client";
 import CustomerHeader from "../_components/CustomerHeader";
 import RestaurantFooter from "../_components/RestaurantFooter";
-import { useState, useEffect } from "react";
-
+import { useRouter } from "next/navigation"; 
+import { useCart } from "../lib/cartcontext";
 const Cartpage = () => {
-    const [cartItems, setCartItems] = useState([]);
-    const [removeCartData, setRemoveCartData] = useState();
-
-    useEffect(() => {
-        
-        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-        setCartItems(cart);
-    }, []);
-
-    const removeFromCart = (id) => {
-        const updatedCart = cartItems.filter((item) => item._id !== id);
-        setCartItems(updatedCart);
-        localStorage.setItem('cart', JSON.stringify(updatedCart));
-        setRemoveCartData(id);
-    };
-
+    const {cartItems,removeFromCart}=useCart();
+    const router = useRouter(); 
+    
     return (
         <div>
-            <CustomerHeader removeCartData={removeCartData} />
+            <CustomerHeader/>
             <h1 style={{ textAlign: "center" }}>
                 Your <span style={{ color: "orange" }}><i>CART</i></span>
             </h1>
+            
 
             {cartItems.length === 0 ? (
                 <h2 style={{ textAlign: "center", marginTop: "50px" }}>
@@ -56,6 +44,10 @@ const Cartpage = () => {
                     </h2>
                 </div>
             )}
+
+            <button className="cart-button" onClick={() => router.back()}>
+                Go Back
+            </button>
 
             <RestaurantFooter />
         </div>
